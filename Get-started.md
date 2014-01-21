@@ -1,3 +1,5 @@
+NOTE: this document is outdated! Currently we don't use Gerrit for development of libpalaso.
+
 This document describes the workflow and setup for a FieldWorks developer to contribute changes to Palaso.
 
 Currently the main palaso repo is still in Mercurial, so all changes have to go in branches that are named `fw/*`, e.g. `fw/KeyboardingV2`. The changes will be submitted through Gerrit.
