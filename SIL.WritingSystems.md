@@ -89,3 +89,6 @@ Most of the data contained in a writing system definition can be represented in 
 - default font name
 - default font size
 - Graphite enabled flag
+
+## SLDR API
+SIL.WritingSystems provides an API for accessing the SLDR web service. For more information on the SLDR API, see this [document](SIL-Locale-Data-Repository).
