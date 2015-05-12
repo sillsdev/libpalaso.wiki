@@ -1,4 +1,5 @@
-# SLDR (SIL Locale Data Repository) #
+*[This page contains documentation for the SILWritingSystems branch and does not reflect the current state of the master branch.]*
+
 The SLDR contains standard LDML information sourced from the [CLDR](http://cldr.unicode.org/) and can be retrieved with the API's below.
 
 ## SLDR API ##
