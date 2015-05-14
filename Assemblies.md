@@ -15,7 +15,7 @@ SIL.WritingSystems contains classes for managing and persisting writing systems 
 SIL.Windows.Forms.WritingSystems contains Windows Forms UI elements for displaying and editing writing systems as defined by the SIL.WritingSystems assembly.
 
 ## [SIL.Windows.Forms.Keyboarding](SIL.Windows.Forms.Keyboarding)
-SIL.Windows.Forms.Keyboarding provides an implementation of the *SIL.Keyboarding.IKeyboardController* interface  (defined in SIL.Core) that can be used to support custom keyboards in Windows Forms applications. Currently, this library supports system and Keyman keyboards on Windows, and X keyboard extension (XKB) and Intelligent Input Bus (IBus) keyboards on Linux.
+SIL.Windows.Forms.Keyboarding provides an implementation of the *SIL.Keyboarding.IKeyboardController* interface  (defined in SIL.Core) that can be used to support keyboard switching in Windows Forms applications. Currently, this library supports system and Keyman keyboards on Windows, and X keyboard extension (XKB) and Intelligent Input Bus (IBus) keyboards on Linux.
 
 ## [SIL.Windows.Forms.GeckoBrowserAdapter](SIL.Windows.Forms.GeckBrowserAdapter)
 SIL.Windows.Forms.GeckoBrowserAdapter provides the GeckoFx implementation of the *SIL.Windows.Forms.HtmlBrowser.IWebBrowser* interface (defined in SIL.Windows.Forms). This allows the use of the Gecko engine as a browser control in Windows Forms applications through the *SIL.Windows.Forms.HtmlBrowser.XWebBrowser* class.
