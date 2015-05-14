@@ -21,7 +21,7 @@ The SIL-compatible form is used to support backwards compatibility for certain n
 All of the classes in the writing system model, except keyboards, are observable (using the *System.ComponentModel.INotifyPropertyChanged* and *System.Collections.Specialized.INotifyCollectionChanged* interfaces), mutable (using *SIL.ObjectModel.IValueEquatable* interface for value equality semantics), cloneable (using *SIL.ObjectModel.ICloneable* interface), and track changes (using the *System.ComponentModel.IChangeTracking* interface). *DefinitionBase* is the base class for all of these classes.
 
 ### Writing Systems
-A writing system is defined by the *WritingSystemDefinition* class. It contains all of the data that defines a writing system, such as language tag data, fonts, collations, keyboards, character sets, etc.
+A writing system is defined by the *WritingSystemDefinition* class. It contains all of the data that defines a writing system, such as language tag, fonts, collations, keyboards, character sets, quotation marks, etc.
 
 A writing system definition is uniquely identified by an IETF language tag. The *LanguageTag* property defines the writing system's current language tag. *WritingSystemDefinition* also contains an *Id* property, which is used to identify the writing system in a writing system repository. The *Id* property is a language tag as well, but does not necessarily correspond to the writing system's current language tag. The *Id* and *LanguageTag* properties can be different if the language tag has changed, but the writing system definition has not been reset in the writing system repository yet. The *Id* should be used when interacting with the writing system repository.
 
@@ -34,7 +34,7 @@ A collation is defined by the *CollationDefinition* abstract base class. Collati
 
 *IcuRulesCollationDefinition* implements support for ICU-style collation rules. This collation definition class can import rules from an ICU rules collation defined in the same writing system or a different writing system. In order to support collation imports, an instance of this class requires a reference to the owning writing system definition and a writing system factory. A *IcuRulesCollationDefinition* instance with no rules specified will use the [default (root) sort order](http://www.unicode.org/reports/tr35/tr35-collation.html#Root_Collation).
 
-*SystemCollationDefinition* implements support for collation using the system sort order for a particular locale. The locale is specified using a language tag.
+*SystemCollationDefinition* implements support for collation using the system sort order for a particular locale. The locale is specified using a language tag. A writing system definition can only have one system collation defined and it must be set as the default collation. This is because system collations are considered an application setting and the current persistence mechanism only supports a single system collation definition.
 
 ### Fonts
 A font is defined by the *FontDefinition* class. Font definitions are uniquely identified in a writing system definition by the *Name* property.

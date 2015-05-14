@@ -2,7 +2,7 @@
 
 The SLDR contains standard LDML information sourced from the [CLDR](http://cldr.unicode.org/) and can be retrieved with the API's below.
 
-## SLDR API ##
+## SLDR REST API ##
 Usage: `https://ldml.api.sil.org/ws_id?[optional parameters list]`
 where `ws_id` is the IETF language tag for the writing system and the optional parameters (delimited by `&`) are as follows:
 
