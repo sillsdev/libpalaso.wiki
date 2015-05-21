@@ -23,8 +23,8 @@ SIL.Windows.Forms.GeckoBrowserAdapter provides the GeckoFx implementation of the
 ## [SIL.Archiving](SIL.Archiving)
 SIL.Archiving contains Windows Forms UI elements and classes for archiving data to REAP using the RAMP application.
 
-## [SIL.LexiconUtils](SIL.LexiconUtils)
-SIL.LexiconUtils contains various lexicon utility classes that can be used across applications. Currently, this assembly contains classes for persisting lexicon settings that can be shared by different lexicon applications.
+## [SIL.Lexicon](SIL.Lexicon)
+SIL.Lexicon contains various lexicon utility classes that can be used across applications. Currently, this assembly contains classes for persisting lexicon settings that can be shared by different lexicon applications.
 
 ## [SIL.ScriptureUtils](SIL.ScriptureUtils)
 SIL.ScriptureUtils contains various Scripture utility classes that can be used across applications. For example, this assembly contains classes and interfaces for defining Scripture verse references.
