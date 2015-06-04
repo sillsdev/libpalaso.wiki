@@ -26,23 +26,26 @@ SIL.Archiving contains Windows Forms UI elements and classes for archiving data 
 ## [SIL.Lexicon](SIL.Lexicon)
 SIL.Lexicon contains various lexicon utility classes that can be used across applications. Currently, this assembly contains classes for persisting lexicon settings that can be shared by different lexicon applications.
 
-## [SIL.ScriptureUtils](SIL.ScriptureUtils)
-SIL.ScriptureUtils contains various Scripture utility classes that can be used across applications. For example, this assembly contains classes and interfaces for defining Scripture verse references.
+## [SIL.Scripture](SIL.Scripture)
+SIL.Scripture contains various Scripture utility classes that can be used across applications. For example, this assembly contains classes and interfaces for defining Scripture verse references.
 
-## [SIL.ScriptureControls](SIL.ScriptureControls)
-SIL.ScriptureControls contains Windows Forms UI elements for displaying Scripture.
+## [SIL.Windows.Forms.Scripture](SIL.Windows.Forms.Scripture)
+SIL.Windows.Forms.Scripture contains Windows Forms UI elements for displaying Scripture.
 
 ## [SIL.DblBundle](SIL.DblBundle)
 SIL.DblBundle contains classes for building a Digital Bible Library (DBL) bundle.
 
-## [Palaso.Lift](Palaso.Lift)
+## [SIL.Lift](SIL.Lift)
 Palaso.Lift contains classes for reading and writing Lexicon Interchange FormaT (LIFT) data. This assembly currently supports LIFT 0.12.
 
-## [Palaso.Media](Palaso.Media)
-Palaso.Media contains Windows Forms UI elements and classes for processing audio on Windows and Linux.
+## [SIL.Media](SIL.Media)
+SIL.Media contains Windows Forms UI elements and classes for processing audio on Windows and Linux. At some point, the Windows Forms UI elements in this assembly should be split off into a separate assembly.
 
-## [Palaso.DictionaryServices](Palaso.DictionaryServices)
-Palaso.DictionaryServices contains classes for defining a simple lexical model that can be used across applications.
+## [SIL.DictionaryServices](SIL.DictionaryServices)
+SIL.DictionaryServices contains classes for defining a simple lexical model that can be used across applications.
+
+## [SIL.TestUtilities](SIL.TestUtilities)
+SIL.TestUtilities contains convenience classes for developing unit tests.
 
 ## [Palaso.BuildTasks](Palaso.BuildTasks)
 Palaso.BuildTasks contains useful, custom MSBuild tasks that are used for building many SIL applications.
