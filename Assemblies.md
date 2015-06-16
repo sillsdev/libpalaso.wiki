@@ -36,7 +36,7 @@ SIL.Windows.Forms.Scripture contains Windows Forms UI elements for displaying Sc
 SIL.DblBundle contains classes for building a Digital Bible Library (DBL) bundle.
 
 ## [SIL.Lift](SIL.Lift)
-Palaso.Lift contains classes for reading and writing Lexicon Interchange FormaT (LIFT) data. This assembly currently supports LIFT 0.12.
+SIL.Lift contains classes for reading and writing Lexicon Interchange FormaT (LIFT) data. This assembly currently supports LIFT 0.12.
 
 ## [SIL.Media](SIL.Media)
 SIL.Media contains Windows Forms UI elements and classes for processing audio on Windows and Linux. At some point, the Windows Forms UI elements in this assembly should be split off into a separate assembly.
