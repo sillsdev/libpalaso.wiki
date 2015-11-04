@@ -1,5 +1,3 @@
-*[This page contains documentation for the SILWritingSystems branch and does not reflect the current state of the master branch.]*
-
 SIL.Lexicon contains various lexicon utility classes that can be used across applications. Currently, this assembly contains classes for persisting lexicon settings that can be shared by different lexicon applications. Any new shared lexicon functionality should be added to this assembly.
 
 ## Shared Lexicon Settings

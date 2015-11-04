@@ -1,5 +1,3 @@
-*[This page contains documentation for the SILWritingSystems branch and does not reflect the current state of the master branch.]*
-
 The Palaso repo is a collection of shared libraries that are used in SIL .NET applications, such as FieldWorks, WeSay, Bloom, SayMore, and many others. This document seeks to give an overview of the assemblies contained in the Palaso project and to help developers to determine which assembly is the most appropriate place to add new functionality. Many of the assemblies have a corresponding unit test assembly that have names that follow the pattern "AssemblyName.Tests". Although some of the assemblies in the Palaso repo use the "Palaso" namespace, the "SIL" namespace is preferred and should be used for all new assemblies. The "SIL" namespace was designed to mimic as closely as possible the "System" namespace in the .NET Base Class Library. For example, the "SIL.Windows.Forms" namespace purposefully mimics the "System.Windows.Forms" namespace.
 
 ## [SIL.Core](SIL.Core)

@@ -1,5 +1,3 @@
-*[This page contains documentation for the SILWritingSystems branch and does not reflect the current state of the master branch.]*
-
 SIL.WritingSystems contains classes for managing and persisting writing systems. It defines a writing system model that is based on the [Locale Data Markup Language (LDML)](http://www.unicode.org/reports/tr35/tr35.html) format. It provides functionality for reading and writing the model to LDML. It also provides classes for managing a collection of writing system definitions. Writing systems are identified using IETF language tags. Lastly, the library provides an API for accessing the [SIL Locale Data Repository (SLDR)](SIL-Locale-Data-Repository).
 
 ## IETF Language Tags
