@@ -11,6 +11,25 @@ Language tags can be created from subtag objects using the `IetfLanguageTag.Crea
 ### Canonical Language Tags
 It is possible for different language tags to have the same meaning. For example, "en-US" and "en-Latn-US" both represent American English. Language tags are also case insensitive. For example, "en-US" and "EN-us" are equivalent. In order to facilitate the comparison of language tags, the `IetfLanguageTag.Canonicalize` method provides the ability to canonicalize language tags. When a language tag is canonicalized, any implicit script codes are removed and standard capitalization is used. Implicit script codes are defined in the "alltags.txt" file that is provided by the SLDR. It should also be noted that any language tags created using `IetfLanguageTag.Create` will be automatically canonicalized.  
 
+### Resources
+All of the language code information is contained in a set of text files stored in the `Resources` folder. These files should be periodically updated to stay consistent with the source data.
+
+#### alltags.txt
+The `alltags.txt` file contains a list of all of the language tags that are available on the SLDR. The file also contains information about the relationships between the language tags. The SLDR API in the SIL.WritingSystems assembly will automatically download the latest version of the file from SLDR's GitHub repository. This file is provided for offline access. The latest version of the file can be downloaded from the [SLDR repository](https://github.com/silnrsi/sldr/blob/master/extras/alltags.txt).
+
+#### ianaSubtagRegistry.txt
+The `ianaSubtagRegistry.txt` file contains the list of all valid BCP 47 subtags. The latest version of the file can be obtained from the [IANA website](http://www.iana.org/assignments/language-subtag-registry/language-subtag-registry).
+
+#### LanguageIndex.txt
+The `LanguageIndex.txt` file contains indexing information for looking up Ethnologue (ISO 639-3) codes. This data consists of the list of ISO 639-3 language codes, the countries in which they are spoken, and all alternate language names. The latest version of this file can be downloaded from the [Ethnologue website](http://www.ethnologue.com/codes/download-code-tables).
+
+#### TwoToThreeCodes.txt
+This file contains the mapping between three-letter (ISO 639-3) codes and two-letter (ISO 639-1) codes. It is generated from the [ISO 639-3 code table](http://www-01.sil.org/iso639-3/download.asp) using the following procedure:
+
+1. Discard all columns except the first (three-letter codes) and the fourth (two-letter codes).
+2. Discard all rows where the fourth column is empty.
+3. Swap the two remaining columns.
+
 ## Writing System Model
 All of the classes in the writing system model, except keyboards, are observable (using the `System.ComponentModel.INotifyPropertyChanged` and `System.Collections.Specialized.INotifyCollectionChanged` interfaces), mutable (using `SIL.ObjectModel.IValueEquatable` interface for value equality semantics), cloneable (using `SIL.ObjectModel.ICloneable` interface), and track changes (using the `System.ComponentModel.IChangeTracking` interface). `DefinitionBase` is the base class for all of these classes.
 
