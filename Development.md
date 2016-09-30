@@ -7,12 +7,17 @@
 * Get build dependencies:
 
     Windows:
+
     * Download dependencies:
+
         using a bash tool (e.g. Git Bash): libpalaso/build$ ./buildupdate.win.sh
 
     Linux:
+
     * Install package(s): libicu-dev
+
     * Download dependencies:
+
        libpalaso/build$ ./buildupdate.mono.sh
 
 ### Develop ###
