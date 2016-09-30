@@ -18,7 +18,7 @@
 
     * Download dependencies:
 
-       libpalaso/build$ ./buildupdate.mono.sh
+           libpalaso/build$ ./buildupdate.mono.sh
 
 ### Develop ###
 
