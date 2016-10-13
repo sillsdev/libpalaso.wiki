@@ -32,7 +32,7 @@
 
     Windows:
 
-    Open and build Palaso.sln or "Palaso VS2010.sln" in Visual Studio. Select the Debug Configuration and the x86 Platform.
+    Open Palaso.sln or "Palaso VS2010.sln" in Visual Studio. Select the Debug Configuration and the x86 Platform and build.
   
     Linux:
 
