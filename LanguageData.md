@@ -1,0 +1,1 @@
+LanguageData (name TBC) is a command line application to generate LanguageDataIndex.txt (TBC) which will be used by SIL.WritingSystems.LanguageLookup to search for languages.
