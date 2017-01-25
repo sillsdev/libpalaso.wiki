@@ -1,4 +1,4 @@
-LanguageData is a command line application to generate LanguageDataIndex.txt which will be used by SIL.WritingSystems.LanguageLookup to search for languages.
+LanguageData is a command line application to generate LanguageDataIndex.txt which is now used by SIL.WritingSystems.LanguageLookup to search for languages.
 
 The base data comes from the IANA subtag registry
 http://www.iana.org/assignments/language-subtag-registry/language-subtag-registry
@@ -18,6 +18,8 @@ The file LanguageDataIndex.txt is tab separated and has 6 fields
 1. Semi-colon separated list of countries that it is spoken in
 
 ## Updating data files in libpalaso
+
+There is a project in TeamCity, 'LanguageData Check Continuous', that checks daily for new data files. If there are new files then the build will fail with exit code 99.
 
 There will be a script in libpalaso - build/getpushbutton.sh
 
