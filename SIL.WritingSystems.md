@@ -77,8 +77,8 @@ Writing system definitions are created using writing system factories. A writing
 
 `LdmlInFolderWritingSystemFactory` further extends `SldrWritingSystemFactory` with the ability to use LDML files from a local and a global repository as a template when creating a writing system definition. This is the default writing system factory used by `LdmlInFolderWritingSystemRepository`. This implementation looks for a LDML file to use as a template in the following order:
 
-1. Global writing system repository
-2. Local writing system repository
+1. Local writing system repository
+2. Global writing system repository
 3. SLDR (could get a cached LDML file if the SLDR is not available)
 4. Template folder
 
