@@ -39,7 +39,7 @@
     Open and build Palaso.sln or "Palaso VS2010.sln" in Monodevelop.  
     Or use the commandline:
 
-        libpalaso/build$ ./TestBuild.sh
+        libpalaso$ (. environ && build/TestBuild.sh)
 
 * Verify that there were no new unit test failures:
 
