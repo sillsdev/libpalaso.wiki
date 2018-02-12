@@ -20,9 +20,9 @@ The file LanguageDataIndex.txt is tab separated and has 6 fields
 
 ## Updating data files in libpalaso
 
-There is a libpalaso build configuration in TeamCity, 'LanguageData Check Continuous', that checks weekly for new data files. If there are new files then the build will be read and fails with exit code 99.
+There is a libpalaso build configuration in TeamCity, 'LanguageData Check Continuous', that checks weekly for new data files. If there are new files then the build will turn red and fails with exit code 99.
 
-The build configuration 'Generate and Test LanguageDataIndex' builds and tests the master branch on linux64 using the latest language data files.
+The build configuration 'Generate and Test LanguageDataIndex' builds and tests the libpalaso master branch on linux64 using the latest language data files.
 
 There is a script in libpalaso - build/getlanguagedata.sh
 
