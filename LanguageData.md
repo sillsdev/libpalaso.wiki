@@ -24,6 +24,6 @@ The [Language Data Check Continuous](https://build.palaso.org/viewType.html?buil
 
 The build configuration [Generate and Test LanguageDataIndex](https://build.palaso.org/viewType.html?buildTypeId=bt98) builds and tests the libpalaso master branch on linux64 using the latest language data files.
 
-A utility script found in [build/getpushbutton.sh](https://github.com/sillsdev/libpalaso/blob/master/build/getpushbutton.sh) can be used to download the latest language data to a developer's machine for use in updating libpalaso's version of the language data files.  These are committed into the libpalaso repo manually by the developer.
+A utility script found in [build/getlanguagedata.sh](https://github.com/sillsdev/libpalaso/blob/master/build/getlanguagedata.sh) can be used to download the latest language data to a developer's machine for use in updating libpalaso's version of the language data files.  These are committed into the libpalaso repo manually by the developer.
 
 libpalaso continuous builds continue to build with the language data files that are in git.
