@@ -44,6 +44,3 @@ SIL.DictionaryServices contains classes for defining a simple lexical model that
 
 ## [SIL.TestUtilities](SIL.TestUtilities)
 SIL.TestUtilities contains convenience classes for developing unit tests.
-
-## [Palaso.BuildTasks](Palaso.BuildTasks)
-Palaso.BuildTasks contains useful, custom MSBuild tasks that are used for building many SIL applications.
