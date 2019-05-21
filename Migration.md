@@ -1,4 +1,4 @@
-This document describes necessary adjustments to the code when upgrading to a higher major version. See also [Changelog](CHANGELOG.md).
+This document describes necessary adjustments to the code when upgrading to a higher major version. See also [Changelog](https://github.com/sillsdev/libpalaso/blob/master/CHANGELOG.md).
 
 ## Version 7.0
 
