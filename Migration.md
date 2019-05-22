@@ -2,7 +2,9 @@ This document describes necessary adjustments to the code when upgrading to a hi
 
 ## Version 7.0
 
-All the breaking changes are in the `SIL.Media` assembly:
+All projects are only compiled for `AnyCPU` and require VS2017+ or Mono 5+ to build. Almost all assemblies are now strong-named.
+
+All breaking API changes are in the `SIL.Media` assembly:
 
 - `IAudioRecorder.SelectedDevice` now returns a `IRecordingDevice` instead of `RecordingDevice`. This is implemented
   in both NAudio and AlsaAudio `RecordingDevice` classes. This allows to use the same assembly on both Windows and
