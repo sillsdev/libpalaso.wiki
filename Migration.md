@@ -1,6 +1,6 @@
 This document describes necessary adjustments to the code when upgrading to a higher major version. See also [Changelog](https://github.com/sillsdev/libpalaso/blob/master/CHANGELOG.md).
 
-## Version 7.0
+## Migrating to version 7.0
 
 All projects are now only compiled for `AnyCPU` and require VS2017+ or Mono 5+ to build. Almost all assemblies are now strong-named.
 
