@@ -2,7 +2,7 @@ This document describes necessary adjustments to the code when upgrading to a hi
 
 ## Version 7.0
 
-All projects are only compiled for `AnyCPU` and require VS2017+ or Mono 5+ to build. Almost all assemblies are now strong-named.
+All projects are now only compiled for `AnyCPU` and require VS2017+ or Mono 5+ to build. Almost all assemblies are now strong-named.
 
 All breaking API changes are in the `SIL.Media` assembly:
 
