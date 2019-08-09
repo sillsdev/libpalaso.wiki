@@ -14,7 +14,7 @@
 
     Linux:
 
-    * Install package(s): libicu-dev
+    * Install package(s): libicu-dev dotnet-sdk-2.2
 
     * Download dependencies:
 
