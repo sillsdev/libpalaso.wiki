@@ -9,6 +9,4 @@ When these changes are committed and pushed to GitHub, the CI server will pick t
 ## Additional Necessary Actions
 
 * Create a **release on GitHub** based on the git tag. Paste the text from `CHANGELOG.md` as release notes.
-* **Delete** (hide) the **pre-release versions** on nuget.org (e.g. once version 7.0.0 is released we should hide the pre-release version 7.0.0-pre-whatever to remove clutter).
-
-These cleanup steps could be done by a tool, alas nobody wrote one yet :smiley:.
+* **Delete** (hide) the **pre-release versions** on nuget.org (e.g. once version 7.0.0 is released we should hide the pre-release version 7.0.0-pre-whatever to remove clutter). [SIL.NuGetCleaner](https://github.com/sillsdev/SIL.NuGetCleaner) can be used to do that.
