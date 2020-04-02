@@ -1,29 +1,27 @@
-### Setup ###
+### Dependencies ###
 
-* Get build dependencies:
+Windows:
 
-    Windows:
+  * Download dependencies:
 
-    * Download dependencies:
+    (Using a bash tool (e.g. Git Bash))
 
-      (Using a bash tool (e.g. Git Bash))
+        libpalaso/build$ ./buildupdate.win.sh
 
-          libpalaso/build$ ./buildupdate.win.sh
+Linux:
 
-    Linux:
+  * Install package(s): libicu-dev dotnet-sdk-2.2
 
-    * Install package(s): libicu-dev dotnet-sdk-2.2
+  * Download dependencies:
 
-    * Download dependencies:
-
-           libpalaso/build$ ./buildupdate.mono.sh
+         libpalaso/build$ ./buildupdate.mono.sh
 
 ### Develop ###
 
 * Create a local topic branch:
 
-    git fetch
-    git checkout -b my-work origin/master
+      git fetch
+      git checkout -b my-work origin/master
 
 * Build: 
 
