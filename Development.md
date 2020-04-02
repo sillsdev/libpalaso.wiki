@@ -8,9 +8,11 @@ Windows:
 
         libpalaso/build$ ./buildupdate.win.sh
 
-Linux:
+Ubuntu Linux:
 
-  * Install package(s): libicu-dev dotnet-sdk-2.2
+  * Install package(s): `libicu-dev dotnet-sdk-2.2`
+
+  * Install `mono-complete` version 6. This is in Ubuntu 20.04 (focal). For earlier Ubuntu releases, first setup access to the download.mono-project.com package repository by following instructions at https://www.mono-project.com/download/stable/ .
 
   * Download dependencies:
 
