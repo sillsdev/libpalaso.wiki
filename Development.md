@@ -1,16 +1,14 @@
 ### Setup ###
 
-* This project is using the fork-and-pull-request model, even for SIL developers.
-
-* See <https://help.github.com/articles/fork-a-repo> for information on forking https://github.com/sillsdev/libpalaso, cloning your fork to your workstation, and adding the upstream remote.
-
 * Get build dependencies:
 
     Windows:
 
     * Download dependencies:
 
-        using a bash tool (e.g. Git Bash): libpalaso/build$ ./buildupdate.win.sh
+      (Using a bash tool (e.g. Git Bash))
+
+          libpalaso/build$ ./buildupdate.win.sh
 
     Linux:
 
@@ -22,11 +20,10 @@
 
 ### Develop ###
 
-* Update:
+* Create a local topic branch:
 
-        $ git fetch upstream
-
-* Create a local topic branch (eg. off of upstream/master). Commit work.
+    git fetch
+    git checkout -b my-work origin/master
 
 * Build: 
 
@@ -49,7 +46,7 @@
 
 ### Contribute ###
 
-* Push to your github fork:
+* Commit. Push:
 
         $ git push origin TOPICBRANCHNAME
 
