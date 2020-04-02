@@ -54,4 +54,4 @@ Ubuntu Linux:
 
         $ git push origin TOPICBRANCHNAME
 
-* Send a pull request (<https://help.github.com/articles/using-pull-requests>). On the **Comparing** page, make sure to click **Edit** to specify the correct destination base branch if it's not `master`.
+* Send a pull request (<https://help.github.com/articles/using-pull-requests>). Specify destination branch if not `master`.
