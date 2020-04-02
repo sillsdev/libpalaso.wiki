@@ -14,9 +14,9 @@ Ubuntu Linux:
 
   * Install `mono-complete` version 6. This is in Ubuntu 20.04 (focal). For earlier Ubuntu releases, first setup access to the download.mono-project.com package repository by following instructions at https://www.mono-project.com/download/stable/ .
 
-  * Download dependencies:
+  * Download dependency assemblies:
 
-         libpalaso/build$ ./buildupdate.mono.sh
+         build/download-dependencies
 
 ### Develop ###
 
@@ -34,13 +34,17 @@ Ubuntu Linux:
     Linux:
 
     Open and build Palaso.sln or "Palaso VS2010.sln" in Monodevelop.  
-    Or use the commandline:
+    Or use the commandline. `environ` is not needed if you installed mono-complete version 6.
 
-        libpalaso$ (. environ && build/TestBuild.sh)
+        build/build
 
 * Verify that there were no new unit test failures:
 
     Linux:
+
+        AssertUiEnabled=false build/build Test
+
+    or
 
         libpalaso/output/DebugMono$ nunit-console *.Tests.dll
 
