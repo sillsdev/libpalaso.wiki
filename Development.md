@@ -17,6 +17,8 @@ Ubuntu Linux:
         sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/
         (source /etc/os-release && wget -q https://packages.microsoft.com/config/${ID}/${VERSION_ID}/prod.list -O prod.list)
         sudo mv prod.list /etc/apt/sources.list.d/microsoft-prod.list
+        sudo chown root:root /etc/apt/trusted.gpg.d/microsoft.gpg /etc/apt/sources.list.d/microsoft-prod.list
+        sudo chmod 644 /etc/apt/trusted.gpg.d/microsoft.gpg /etc/apt/sources.list.d/microsoft-prod.list
 
   * In Ubuntu 18.04 and earlier, add access to download.mono-project.com for mono 6 by following instructions at https://www.mono-project.com/download/stable/ .
 
