@@ -10,9 +10,20 @@ Windows:
 
 Ubuntu Linux:
 
-  * Install package(s): `libicu-dev dotnet-sdk-2.2`
+  * Add access to packages.microsoft.com repo for dotnet sdk:
 
-  * Install `mono-complete` version 6. This is in Ubuntu 20.04 (focal). For earlier Ubuntu releases, first setup access to the download.mono-project.com package repository by following instructions at https://www.mono-project.com/download/stable/ .
+        cd $(mktemp -d)
+        curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+        sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/
+        (source /etc/os-release && wget -q https://packages.microsoft.com/config/${ID}/${VERSION_ID}/prod.list -O prod.list)
+        sudo mv prod.list /etc/apt/sources.list.d/microsoft-prod.list
+
+  * In Ubuntu 18.04 and earlier, add access to download.mono-project.com for mono 6 by following instructions at https://www.mono-project.com/download/stable/ .
+
+  * Install package dependencies: 
+
+        sudo apt update
+        sudo apt install libicu-dev dotnet-sdk-2.2 mono-complete
 
   * Download dependency assemblies:
 
