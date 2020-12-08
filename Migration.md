@@ -4,6 +4,14 @@ This document describes necessary adjustments to the code when upgrading to a hi
 
 All projects are now only compiled for `AnyCPU` and require VS2019+ or Mono 5+ to build. Almost all assemblies are now strong-named.
 
+### Basic Steps for migrating from TeamCity artifact dependencies
+1. Optional - Delete old references in your project dependencies to SIL.* and other relevant dependencies (e.g. NDesk.DBus if using SIL.Core.Desktop, NAudio if using SIL.Media, etc.)
+2. In Visual Studio, right-click on your project and select Manage NuGet Packages. In Browse, search for the relevant dependency names, e.g. SIL.Core. If you wish or need to use one of the beta builds, check the "Include Prerelease" checkbox. Click Install. Continue for all the SIL dependencies you need to update.
+3. If your project still references taglib-sharp (with that specific formatting), remove that dependency. (The new one is named "TagLibSharp").
+4. Optional - Double-check your .csproj files (perhaps in a diff) and make sure any references to the old assemblies/locations are gone.
+5. Build and test your program. Fix any breaking changes from prior versions to version 8 (see below).
+6. Optional - Cleanup any scripts you have that automatically download the old dependencies.
+
 ### Breaking changes
 
 - Breaking API changes in the `SIL.Media` assembly:
@@ -14,7 +22,8 @@ All projects are now only compiled for `AnyCPU` and require VS2019+ or Mono 5+ t
   - rename `AudioIrrKlangSession` to `WindowsAudioSession`. `AudioAlsaSession` and `WindowsAudioSession` are now
     internal (they were never intended to be used directly)
   - move some interfaces around so that they live in `SIL.Media` instead of `SIL.Media.Naudio`:
-    `IAudioRecorder`, `RecordingState`, `IAudioPlayer`
+    `IAudioRecorder`, `RecordingState`, `IAudioPlayer`, `PeakLevelEventArgs`
+  - some functions now return IRecordingDevice instead of RecordingDevice (e.g. SIL.Media.Naudio.RecordingDevice.Devices)
 
 - Several classes moved from `SIL.Core.Desktop` back to `SIL.Core` to make them available to .NET Standard clients:
 
