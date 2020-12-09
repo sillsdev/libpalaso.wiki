@@ -15,6 +15,40 @@ This document shows different ways how this can be done.
 3. Locally commit the library changes and create a nuget package. Copy that to a local directory that you add as additional nuget source.
    Then update the nuget package version that the client project uses. If you commit the library changes to the `master` branch you'll get
    the same version number that the nuget package will have later on (if the GitHub PR gets rebased).
+4. Some nuget packages may allow specifying a custom path to the assemblies (eg SIL.ReleaseTasks).
+
+### Examples
+
+#### Using locally-built SIL.ReleaseTasks.dll with flexbridge via variable:
+
+SIL.ReleaseTasks looks for a SilReleaseTasksPath property to find its assembly, as seen in SIL.BuildTasks/SIL.ReleaseTasks/SIL.ReleaseTasks.props:
+
+```xml
+  <SilReleaseTasksPath Condition="$(SilReleaseTasksPath) == '' And '$(MSBuildRuntimeType)' != 'Core'"
+    >$(MSBuildThisFileDirectory)..\tools\net461</SilReleaseTasksPath>
+  ...
+  <UsingTask TaskName="CreateChangelogEntry" AssemblyFile="$(SilReleaseTasksPath)/SIL.ReleaseTasks.dll" />
+```
+
+Flexbridge can import this .props file in FLExBridge.proj:
+
+```xml
+<Import Project="$(RootDir)/packages/SIL.ReleaseTasks/build/SIL.ReleaseTasks.props"
+ Condition="Exists('$(RootDir)/packages/SIL.ReleaseTasks/build/SIL.ReleaseTasks.props')" />
+```
+
+Build SIL.ReleaseTasks (in SIL.BuildTasks):
+
+```bash
+SIL.BuildTasks$ msbuild build/SIL.BuildTasks.proj
+```
+
+Use the locally SIL.ReleaseTasks.dll assembly with Flexbridge:
+
+```bash
+flexbridge$ msbuild build/FLExBridge.proj /t:PreparePublishingArtifacts /p:UploadFolder=Stable \
+            /p:SilReleaseTasksPath=${HOME}/projects/SIL.BuildTasks/output/Release/net461/
+```
 
 ## Debugging nuget packages
 
