@@ -1,4 +1,4 @@
-# Developing with nuget packages
+# Developing with locally-modified nuget packages
 
 Working in a project that uses libraries that come as nuget packages requires a slightly different
 approach when it comes to debugging and making changes in a library that the project depends on.
@@ -7,7 +7,7 @@ This document shows different ways how this can be done.
 
 ...
 
-## Trying local changes
+## Methods to use local changes
 
 1. Copy library to output directory. Disadvantage: gets overwritten when rebuilding client project
 2. Replace library files in the nuget package by copying library to `packages/nuget.package.name.version/` (for old-style projects)
