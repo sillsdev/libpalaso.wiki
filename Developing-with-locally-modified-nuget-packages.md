@@ -1,5 +1,3 @@
-# Developing with locally-modified nuget packages
-
 Working in a project that uses libraries that come as nuget packages requires a slightly different
 approach when it comes to debugging and making changes in a library that the project depends on.
 
