@@ -39,7 +39,7 @@ If you want to modify an existing nuget package you’ll have to give it a diffe
 ### Modifying a project to build nuget packages
 * Switch to the new sdk-style .csproj format. At least VS 2017 doesn’t support creating a project with the new sdk-style format if the project uses .NET Framework, but it happily works if it finds an existing project in that format. 
 The way I usually do it is that I copy and edit the code of a .csproj file of an existing similar project, e.g. [SIL.Lexicon.csproj](https://github.com/sillsdev/libpalaso/blob/feature/nuget/SIL.Lexicon/SIL.Lexicon.csproj):
-```
+```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net461</TargetFrameworks>
@@ -78,7 +78,7 @@ See full changelog at https://github.com/sillsdev/libpalaso/blob/feature/nuget/C
 </Project>
 ```
 
-The bold elements need to be adjusted. If you already have a sdk-style project you might want to add the missing elements of the first property group and add the recommended packages.
+The elements with the comments like "&lt;!-- 1--&gt;" need to be adjusted. If you already have a sdk-style project you might want to add the missing elements of the first property group and add the recommended packages.
 Notes:
 1. The `AssemblyTitle` is also used as the name of the nuget package.
 2. `msbuild` uses this and the following elements instead of the former AssemblyInfo.cs. The information also gets used for the nuget package. You should remove the previous `AssemblyInfo.cs` file.
