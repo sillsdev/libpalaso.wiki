@@ -17,7 +17,7 @@ This document shows different ways how this can be done.
 
 ### Examples
 
-#### Using locally-built SIL.ReleaseTasks.dll with flexbridge by copying:
+#### 1. Using locally-built SIL.ReleaseTasks.dll with flexbridge by copying:
 
 (Note that dotnet may be too rigorous with project dependencies for this to work, but it does work with just msbuild 16.6.0 in mono 6.12.0.90.)
 
@@ -43,7 +43,7 @@ Copy the locally-built assembly over the assembly from nuget:
 flexbridge$ cp ~/projects/SIL.BuildTasks/output/Release/net461/SIL.ReleaseTasks.dll packages/SIL.ReleaseTasks/tools/net461/SIL.ReleaseTasks.dll
 ```
 
-#### Using locally-built SIL.ReleaseTasks.dll with flexbridge via variable:
+#### 4. Using locally-built SIL.ReleaseTasks.dll with flexbridge via variable:
 
 SIL.ReleaseTasks looks for a SilReleaseTasksPath property to find its assembly, as seen in SIL.BuildTasks/SIL.ReleaseTasks/SIL.ReleaseTasks.props:
 
