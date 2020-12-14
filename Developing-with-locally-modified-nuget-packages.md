@@ -14,6 +14,7 @@ This document shows different ways how this can be done.
    Then update the nuget package version that the client project uses. If you commit the library changes to the `master` branch you'll get
    the same version number that the nuget package will have later on (if the GitHub PR gets rebased).
 4. Some nuget packages may allow specifying a custom path to the assemblies (eg SIL.ReleaseTasks).
+5. (Untested but promising) Override PackageReference'd dll with Reference to your local dll https://docs.microsoft.com/en-us/nuget/reference/msbuild-targets#replacing-one-library-from-a-restore-graph
 
 ### Examples
 
