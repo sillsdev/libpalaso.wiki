@@ -12,7 +12,7 @@ This document shows different ways how this can be done.
    or `$HOME/.nuget/packages/nuget.package.name/version/` (for sdk-style projects). _(Note: when done debugging, the package can be deleted so that rebuilding will restore it to its original condition.)_
 3. Locally commit the library changes and create a nuget package. Copy that to a local directory that you add as additional nuget source.
    Then update the nuget package version that the client project uses. If you commit the library changes to the `master` branch you'll get
-   the same version number that the nuget package will have later on (if the GitHub PR gets rebased).
+   the same version number that the nuget package will have later on (if the GitHub PR gets rebased). Detailed instructions in progress at https://docs.google.com/document/d/1Jc4-XwrR5spjZJ9C_QoN0YQzUHJtMc-WAFqIbGxYdVQ/edit#heading=h.wd7o2cdcj7z4
 4. Some nuget packages may allow specifying a custom path to the assemblies (eg SIL.ReleaseTasks).
 5. (Untested but promising) Override PackageReference'd dll with Reference to your local dll https://docs.microsoft.com/en-us/nuget/reference/msbuild-targets#replacing-one-library-from-a-restore-graph
 
