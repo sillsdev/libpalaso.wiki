@@ -12,8 +12,8 @@ This document shows different ways how this can be done.
    or `$HOME/.nuget/packages/nuget.package.name/version/` (for sdk-style projects). _(Note: when done debugging, the package can be deleted so that rebuilding will restore it to its original condition.)_
 3. Locally commit the library changes and create a nuget package. Copy that to a local directory that you add as additional nuget source.
    Then update the nuget package version that the client project uses. If you commit the library changes to the `master` branch you'll get
-   the same version number that the nuget package will have later on (if the GitHub PR gets rebased). Detailed instructions in progress at https://docs.google.com/document/d/1Jc4-XwrR5spjZJ9C_QoN0YQzUHJtMc-WAFqIbGxYdVQ/edit#heading=h.wd7o2cdcj7z4
-4. Some nuget packages may allow specifying a custom path to the assemblies (eg SIL.ReleaseTasks).
+   the same version number that the nuget package will have later on (if the GitHub PR gets rebased)
+4. Some nuget packages may allow specifying a custom path to the assemblies (eg SIL.ReleaseTasks)
 5. (Untested but promising) Override PackageReference'd dll with Reference to your local dll https://docs.microsoft.com/en-us/nuget/reference/msbuild-targets#replacing-one-library-from-a-restore-graph
 
 ### Examples
@@ -43,6 +43,30 @@ Copy the locally-built assembly over the assembly from nuget:
 ```bash
 flexbridge$ cp ~/projects/SIL.BuildTasks/output/Release/net461/SIL.ReleaseTasks.dll packages/SIL.ReleaseTasks/tools/net461/SIL.ReleaseTasks.dll
 ```
+
+#### 3. Publish the nuget packages locally
+
+Setup:
+  * [Set up a local NuGet repository](https://docs.microsoft.com/en-us/nuget/hosting-packages/local-feeds)
+  * Set an enviroment variable `LOCAL_NUGET_REPO` with the path to a folder on your computer (or local network) to publish locally-built packages
+  * Add the following target to `Directory.Build.targets` in the same folder as the project or solution; this will publish your packages whenever they are packed
+```
+  <Target Name="CopyPackage" AfterTargets="Pack" Condition="'$(LOCAL_NUGET_REPO)'!='' AND '$(IsPackable)'=='true'">
+    <Copy SourceFiles="$(PackageOutputPath)/$(PackageId).$(PackageVersion).nupkg"
+      DestinationFolder="$(LOCAL_NUGET_REPO)"/>
+  </Target>
+```
+  * Optional: Create a Visual Studio External Tool (Tools > External Tools...) to pack and publish your packages
+    Title: Pack NuGet &Packages
+    Command: `C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin\MSBuild.exe`
+    Arguments: `/t:pack`
+    Initial directory: `$(SolutionDir)`
+
+For even the smallest tweak, the following steps need to be followed in order:
+  * Bump the version by creating a new commit; [this article](https://docs.microsoft.com/en-us/nuget/concepts/package-versioning#pre-release-versions) describes what is considered "newer", and [this document](https://docs.google.com/document/d/1Jc4-XwrR5spjZJ9C_QoN0YQzUHJtMc-WAFqIbGxYdVQ/edit#heading=h.wd7o2cdcj7z4) discusses other ways to supersede previous versions
+  * Build and pack and publish (`msbuild /t:pack` or in Visual Studio choose Tools > Pack NuGet Packages)
+  * Rebuild the client code
+
 
 #### 4. Using locally-built SIL.ReleaseTasks.dll with flexbridge via variable:
 
