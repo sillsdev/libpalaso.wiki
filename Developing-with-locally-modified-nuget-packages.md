@@ -49,7 +49,7 @@ flexbridge$ cp ~/projects/SIL.BuildTasks/output/Release/net461/SIL.ReleaseTasks.
 Setup:
   * [Set up a local NuGet repository](https://docs.microsoft.com/en-us/nuget/hosting-packages/local-feeds)
   * Set an enviroment variable `LOCAL_NUGET_REPO` with the path to a folder on your computer (or local network) to publish locally-built packages
-  * Add the following target to `Directory.Build.targets` in the same folder as the project or solution; this will publish your packages whenever they are packed
+  * Add the following target to `Directory.Build.targets` in the same folder as the project or solution; this will publish your packages whenever they are packed (this target is already included in libpalaso source)
 ```
   <Target Name="CopyPackage" AfterTargets="Pack" Condition="'$(LOCAL_NUGET_REPO)'!='' AND '$(IsPackable)'=='true'">
     <Copy SourceFiles="$(PackageOutputPath)/$(PackageId).$(PackageVersion).nupkg"
