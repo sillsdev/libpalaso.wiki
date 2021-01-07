@@ -46,7 +46,7 @@ flexbridge$ cp ~/projects/SIL.BuildTasks/output/Release/net461/SIL.ReleaseTasks.
 
 #### 3. Publish the nuget packages locally
 
-Setup:
+##### Setup:
   * [Set up a local NuGet repository](https://docs.microsoft.com/en-us/nuget/hosting-packages/local-feeds)
   * Set an enviroment variable `LOCAL_NUGET_REPO` with the path to a folder on your computer (or local network) to publish locally-built packages
   * Add the following target to `Directory.Build.targets` in the same folder as the project or solution; this will publish your packages whenever they are packed (this target is already included in libpalaso source)
@@ -56,14 +56,15 @@ Setup:
       DestinationFolder="$(LOCAL_NUGET_REPO)"/>
   </Target>
 ```
+  * Set client PackageReferences to have `Version="8.0.0-*"` (`-*` selects the latest version, including prerelease)
   * Optional: Create a Visual Studio External Tool (Tools > External Tools...) to pack and publish your packages
     Title: Pack NuGet &Packages
     Command: `C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin\MSBuild.exe`
     Arguments: `/t:pack`
     Initial directory: `$(SolutionDir)`
 
-For even the smallest tweak, the following steps need to be followed in order:
-  * Bump the version by creating a new commit; [this article](https://docs.microsoft.com/en-us/nuget/concepts/package-versioning#pre-release-versions) describes what is considered "newer", and [this document](https://docs.google.com/document/d/1Jc4-XwrR5spjZJ9C_QoN0YQzUHJtMc-WAFqIbGxYdVQ/edit#heading=h.wd7o2cdcj7z4) discusses other ways to supersede previous versions
+##### For even the smallest tweak, the following steps need to be followed in order:
+  * Bump the version. [This article](https://docs.microsoft.com/en-us/nuget/concepts/package-versioning#pre-release-versions) describes what is considered "newer". Libpalaso uses GitVersion, so each new commit bumps the version. To avoid having to bump the version, clean `$HOME/.nuget/packages` each time the package is built
   * Build and pack and publish (`msbuild /t:pack` or in Visual Studio choose Tools > Pack NuGet Packages)
   * Rebuild the client code
 
