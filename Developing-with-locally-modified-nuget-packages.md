@@ -67,6 +67,7 @@ flexbridge$ cp ~/projects/SIL.BuildTasks/output/Release/net461/SIL.ReleaseTasks.
   * Bump the version. [This article](https://docs.microsoft.com/en-us/nuget/concepts/package-versioning#pre-release-versions) describes what is considered "newer". Libpalaso uses GitVersion, so each new commit bumps the version. To avoid having to bump the version, clean `$HOME/.nuget/packages` each time the package is built
   * Build and pack and publish (`msbuild /t:pack` or in Visual Studio choose Tools > Pack NuGet Packages)
   * Rebuild the client code
+  * In some cases, it may be necessary to restart Visual Studio or even your computer (usually only if this is the first time to publish the package locally) before Visual Studio recognises the new version exists
 
 
 #### 4. Using locally-built SIL.ReleaseTasks.dll with flexbridge via variable:
