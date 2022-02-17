@@ -62,6 +62,7 @@ flexbridge$ cp ~/projects/SIL.BuildTasks/output/Release/net461/SIL.ReleaseTasks.
       * choose "Manage NuGet Packages for Solution..."
       * go to the Updates tab
       * select the checkbox to select all packages and click Update
+    * Alternatively, choose a branch name that gitversion.yml doesn't map to an `alpha` version
   * Optional: Create a Visual Studio External Tool (Tools > External Tools...) to pack and publish your packages
     Title: Pack NuGet &Packages
     Command: `C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin\MSBuild.exe`
