@@ -56,7 +56,12 @@ flexbridge$ cp ~/projects/SIL.BuildTasks/output/Release/net461/SIL.ReleaseTasks.
       DestinationFolder="$(LOCAL_NUGET_REPO)"/>
   </Target>
 ```
-  * Set client PackageReferences to have `Version="8.0.0-*"` (`-*` selects the latest version, including prerelease)
+  * Set client PackageReferences to have `Version="8.0.0-*"` (`-*` selects the latest version, including prerelease, but *excluding* significantly higher versions such as 8.0.1-alpha0001)
+    * To update quickly after building packages
+      * right-click your solution in Visual Studio
+      * choose "Manage NuGet Packages for Solution..."
+      * go to the Updates tab
+      * select the checkbox to select all packages and click Update
   * Optional: Create a Visual Studio External Tool (Tools > External Tools...) to pack and publish your packages
     Title: Pack NuGet &Packages
     Command: `C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin\MSBuild.exe`
