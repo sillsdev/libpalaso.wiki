@@ -72,7 +72,7 @@ flexbridge$ cp ~/projects/SIL.BuildTasks/output/Release/net461/SIL.ReleaseTasks.
 ##### For even the smallest tweak, the following steps need to be followed in order:
   * Do one of the following:
     * Bump the version. [This article](https://docs.microsoft.com/en-us/nuget/concepts/package-versioning#pre-release-versions) describes what is considered "newer". Libpalaso uses GitVersion, so each new commit bumps the version.
-    * Clear the cache: Delete the packages to be replaced from `%USERPROFILE%\.nuget\packages\` or `$HOME/.nuget/packages`
+    * Clear the cache: Delete the packages to be replaced from `%USERPROFILE%\.nuget\packages\` or `$HOME/.nuget/packages` (Note: For Fieldworks development you will also need to delete the packages from fwrepo\fw\packages)
   * Build and pack and publish (`msbuild /t:pack` or in Visual Studio choose Tools > Pack NuGet Packages)
   * Rebuild the client code
   * In some cases, it may be necessary to restart Visual Studio or even your computer (usually only if this is the first time to publish the package locally) before Visual Studio recognises the new version exists
