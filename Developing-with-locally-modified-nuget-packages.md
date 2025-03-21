@@ -14,7 +14,7 @@ This document shows different ways how this can be done.
    Then update the nuget package version that the client project uses. If you commit the library changes to the `master` branch you'll get
    the same version number that the nuget package will have later on (if the GitHub PR gets rebased)
 4. Some nuget packages may allow specifying a custom path to the assemblies (eg SIL.ReleaseTasks)
-5. (Untested but promising) Override PackageReference'd dll with Reference to your local dll https://docs.microsoft.com/en-us/nuget/reference/msbuild-targets#replacing-one-library-from-a-restore-graph
+5. Override PackageReference'd dll with Reference to your local dll https://docs.microsoft.com/en-us/nuget/reference/msbuild-targets#replacing-one-library-from-a-restore-graph
 
 ### Examples
 
@@ -108,3 +108,48 @@ Use the locally SIL.ReleaseTasks.dll assembly with Flexbridge:
 flexbridge$ msbuild build/FLExBridge.proj /t:PreparePublishingArtifacts /p:UploadFolder=Stable \
             /p:SilReleaseTasksPath=${HOME}/projects/SIL.BuildTasks/output/Release/net461/
 ```
+
+#### 5. Replacing PackageReference dlls in The Combine with Reference locally-built dlls
+
+* Do a Release build of libpalaso
+```bash
+dotnet build --configuration Release
+```
+
+* In The Combine open `Backend\BackendFramework.csproj` and delete or comment out every libpalaso `<PackageReference>`:
+```csharp
+    <!--
+    <PackageReference Include="SIL.Core" Version="15.0.0" />
+    <PackageReference Include="SIL.Core.Desktop" Version="15.0.0">
+      <NoWarn>NU1701</NoWarn>
+    </PackageReference>
+    <PackageReference Include="SIL.DictionaryServices" Version="15.0.0">
+      <NoWarn>NU1701</NoWarn>
+    </PackageReference>
+    <PackageReference Include="SIL.Lift" Version="15.0.0">
+      <NoWarn>NU1701</NoWarn>
+    </PackageReference>
+    <PackageReference Include="SIL.WritingSystems" Version="15.0.0" />
+    -->
+```
+Note: If instead of deleting them you just add `<ExcludeAssets>All</ExcludeAssets>`, then you have to make sure that the Version of the PackageReference matches that of the local build.
+
+* To the same `<ItemGroup>`, add `<Reference>`s to the local dlls, each with a (relative or absolute) `<HintPath>`:
+```csharp
+    <Reference Include="SIL.Core">
+      <HintPath>..\..\libpalaso\output\Release\net8.0\SIL.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="SIL.CoreDesktop">
+      <HintPath>..\..\libpalaso\output\Release\net8.0\SIL.Core.Desktop.dll</HintPath>
+    </Reference>
+    <Reference Include="SIL.DictionaryServices">
+      <HintPath>..\..\libpalaso\output\Release\net8.0\SIL.DictionaryServices.dll</HintPath>
+    </Reference>
+    <Reference Include="SIL.Lift">
+      <HintPath>..\..\libpalaso\output\Release\net8.0\SIL.Lift.dll</HintPath>
+    </Reference>
+    <Reference Include="SIL.WritingSystems">
+      <HintPath>..\..\libpalaso\output\Release\net8.0\SIL.WritingSystems.dll</HintPath>
+    </Reference>
+```
+Note: The above `<HintPath>` paths assume that `libpalaso` and `TheCombine` share the same parent folder.
