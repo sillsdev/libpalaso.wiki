@@ -132,7 +132,7 @@ dotnet build --configuration Release
     <PackageReference Include="SIL.WritingSystems" Version="15.0.0" />
     -->
 ```
-Note: If instead of deleting them you just add `<ExcludeAssets>All</ExcludeAssets>`, then you have to make sure that the Version of the PackageReference matches that of the local build.
+Note: If instead of deleting them you just add `<ExcludeAssets>All</ExcludeAssets>`, then you have to make sure that the `Version` of the `<PackageReference>` matches that of the local build.
 
 * To the same `<ItemGroup>`, add `<Reference>`s to the local dlls, each with a (relative or absolute) `<HintPath>`:
 ```csharp
