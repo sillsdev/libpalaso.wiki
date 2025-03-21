@@ -153,3 +153,5 @@ Note: If instead of deleting them you just add `<ExcludeAssets>All</ExcludeAsset
     </Reference>
 ```
 Note: The above `<HintPath>` paths assume that `libpalaso` and `TheCombine` share the same parent folder.
+
+Note: To run the backend tests (`npm run test-backend`), these `<Reference>`s must also be added to `Backend.Tests\Backend.Tests.csproj` because they aren't successfully passed via `<ProjectReference Include="..\Backend\BackendFramework.csproj" />`.
